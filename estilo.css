@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f2eee3;
+    color: #203448;
+    font: 16px/1.45 "Segoe UI", Tahoma, sans-serif;
+}
+
+.cabecalho {
+    padding: 28px max(20px, calc((100% - 1080px) / 2));
+    background: #203448;
+    color: #fffaf0;
+    border-bottom: 4px solid #c97455;
+}
+
+.marca {
+    margin: 0 0 6px;
+    color: #f0bdab;
+    font: 14px Consolas, monospace;
+}
+
+h1, h2 { font-family: Georgia, serif; }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); }
+h2 { margin: 0 0 16px; font-size: 23px; }
+
+main {
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    width: min(1080px, calc(100% - 40px));
+    margin: 26px auto;
+}
+
+section {
+    padding: 20px;
+    background: #fffdf6;
+    border: 1px solid #dcd5c5;
+    border-top: 3px solid #c97455;
+    border-radius: 4px;
+}
+
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+input, select, button { font: inherit; }
+input, select {
+    width: 100%;
+    min-height: 40px;
+    margin-bottom: 13px;
+    padding: 7px 9px;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #b9bdc1;
+    border-radius: 3px;
+}
+
+button {
+    padding: 7px 10px;
+    color: #203448;
+    background: #f0ece2;
+    border: 1px solid #d9d1bf;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+button:hover { background: #e7dfce; }
+button:disabled { opacity: .55; cursor: wait; }
+button[type="submit"] { color: white; background: #203448; }
+:focus-visible { outline: 2px solid #a2462a; outline-offset: 2px; }
+.botoes-formulario { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tabela { overflow-x: auto; }
+table { width: 100%; min-width: 510px; border-collapse: collapse; text-align: left; }
+th, td { padding: 9px; border-bottom: 1px solid #ddd6c8; }
+th { background: #f0ece2; font-size: 13px; }
+td:first-child { overflow-wrap: anywhere; }
+td:nth-child(3), td:last-child { white-space: nowrap; }
+td button { padding: 4px 7px; font-size: 14px; }
+td button + button { margin-left: 4px; color: #8e382a; }
+
+#mensagem, #estado-lista { margin: 12px 0 0; font-size: 14px; }
+#mensagem:empty, #estado-lista:empty { display: none; }
+.erro { color: #8e382a; }
+
+@media (max-width: 830px) {
+    main { grid-template-columns: 1fr; }
+}
